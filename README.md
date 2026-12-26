@@ -31,9 +31,6 @@ The project contains no `sorry` and declares no axioms; the proofs use only the 
 multilinearization in characteristic zero and the classification of the gradings are proved here, and the
 Stone–Weierstrass theorem is taken from Mathlib.
 
-**Conjecture 18 is not proved.** `Codim.CodimensionConjecture` is a proposition; no theorem of this project uses it.
-The cases listed in the table are proved.
-
 The results of other authors that the paper mentions only as background are not formalized.
 
 ## Results
