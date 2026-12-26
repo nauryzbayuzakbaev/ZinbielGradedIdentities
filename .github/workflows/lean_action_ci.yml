@@ -1,0 +1,36 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # two modules at a time, to stay within the memory of the runner
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: No sorry, admit, axiom or similar in the sources
+        run: |
+          if grep -rnwE "sorry|admit|axiom|native_decide|implemented_by|unsafe|extern" \
+              --include="*.lean" ZinbielGradedIdentities ZinbielGradedIdentities.lean Audit.lean; then
+            echo "Forbidden token found"; exit 1
+          fi
+
+      - name: Build
+        uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+
+      - name: Axioms used by the results
+        run: |
+          lake env lean Audit.lean > audit_output.txt
+          diff --strip-trailing-cr axioms_audit.txt audit_output.txt
+          if grep -q "sorryAx" audit_output.txt; then exit 1; fi
