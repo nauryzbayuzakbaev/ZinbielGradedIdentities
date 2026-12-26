@@ -1,5 +1,7 @@
 # ZinbielGradedIdentities
 
+[![Build and audit](https://github.com/nauryzbayuzakbaev/ZinbielGradedIdentities/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/nauryzbayuzakbaev/ZinbielGradedIdentities/actions/workflows/lean_action_ci.yml)
+
 A Lean 4 / Mathlib formalization of the graded identities of null-filiform Zinbiel algebras and superalgebras.
 
 It accompanies the paper
